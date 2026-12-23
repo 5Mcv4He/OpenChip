@@ -1,38 +1,37 @@
 # OpenChip · Agent guidelines
 
-[简体中文](AGENTS.md) · **English** · [Project overview](README.en.md)
+[简体中文](AGENTS.md) · **English** · [Project overview](README.en.md) · [Engineering approach](docs/README.en.md)
 
-These guidelines apply to the entire repository. Chinese is the primary version. Keep the English translation in sync.
+These guidelines apply across the repository. OpenChip helps the maintainer develop engineering judgment throughout the pre-silicon flow by building, modifying, and verifying chip prototypes firsthand. Prefer established open-source designs and tools. Preserve material that explains trade-offs, supports verification, and enables further study.
 
-## Before making changes
+## Starting without conversation history
 
-1. Read the root README to determine the current phase. Run `git status --short` and preserve unrelated changes.
-2. Use the table below to find the relevant directory. Read its README and existing sources. Before editing a shared asset, identify the designs, documents, and flows that reference it.
-3. Distinguish proposals, local experiments, and public deliverables. A research request does not approve a project. A directory check does not authorize publishing a demo.
+1. Read the [overview](README.en.md) for public scope and current status. Read the [engineering approach](docs/README.en.md) for the long-term plan, selection criteria, and acceptance criteria. Directory names indicate responsibilities only.
+2. Read the relevant directory READMEs. For an existing design, inspect its README, accepted specifications and decisions, actual build entry points, and latest verification records. Match records to revisions and configurations before relying on them.
+3. Run `git status --short`, review relevant differences, and preserve unrelated changes. Identify dependent designs, flows, and documents before changing a shared artifact.
+4. Use the available evidence to identify the objective, completed work, remaining uncertainties, and smallest useful next check. Report any discrepancy between the specification and implementation, its impact, and how to reproduce it.
 
-## Planning phase
+## Choosing the next action
 
-The repository currently contains only the project overview, directory responsibilities, and collaboration guidelines. A chip, platform, or implementation may enter the project plan only after the maintainer explicitly selects it. Update this section and both project overviews when a design is approved.
+| Request | Proceed with | Boundaries |
+| --- | --- | --- |
+| “Continue” during planning | Compare a few engineering questions using the selection criteria. Explain learning value, reuse opportunities, a minimal check, and key risks. Recommend one. | Present options in the reply. Wait for the maintainer’s selection before assigning IDs, creating a prototype, or publishing a candidate as a plan. |
+| Continue an approved design | Resume from the open question in the design README. Check the baseline and execute the smallest authorized step with an observable result. | If a decision would change scope or acceptance criteria, complete independent work first and identify the outstanding decision. |
+| Research or explanation | Consult primary sources and actual files. Separate sourced facts, inference, predictions, and measurements. | Research may stand alone. A proposal does not automatically become a specification. |
+| Implementation or debugging | Use the declared entry point. Reproduce the baseline, change it, compare results, and check affected consumers. | Do not invent commands, tool availability, or results. Temporary tests do not automatically become published examples. |
+| Public documentation | Draw conclusions from shareable sources, specifications, and evidence. State revisions, conditions, and limits. | Omit conversation history, personal details, private drafts, and material outside the authorized scope. |
 
-- Do not assign project IDs, select the first chip, or add a speculative roadmap.
-- Run temporary checks outside the repository or in the ignored `.local/` directory. Keep test fixtures, generated files, logs, and placeholder scripts out of commits.
-- Do not assume build commands, tool versions, or test outcomes. A directory alone does not establish an implemented capability.
+## Preserving hands-on learning
 
-## File ownership
+- Anchor learning tasks in a concrete artifact. Identify the file or signal, its producer and consumer, and the acceptance check. Show how to trace inputs to outputs.
+- For a key decision, explain alternatives, a prediction, what would disprove it, and how to reproduce the observation. When the maintainer wants hands-on work, prepare the environment, observation points, and checks, leaving the requested action to them.
+- When asked to deliver a working result, complete and verify it. Explain the key choices and where to inspect them. Do not interrupt implementation solely to introduce a lesson.
+- Distinguish work performed by the agent from checks the maintainer performed firsthand. Automated results do not establish the maintainer’s understanding.
 
-| Task | Location |
-| --- | --- |
-| Learning materials and concepts | `paths/` defines reading order. `knowledge/` explains technical concepts. |
-| Research and publication | `research/` records sources, assumptions, and comparisons. `studio/` holds material ready for publication. |
-| Integration and reuse | `chips/` owns system connections and constraints. `ip/` owns block interfaces, implementations, and unit tests. |
-| Platform integration and execution | `platforms/` records dependencies and versions. `flows/` defines EDA procedures. |
-| Experiments and results | `experiments/` defines variables and criteria. `evidence/` archives verifiable results. |
-| Repository maintenance | `docs/` defines conventions. `tools/` holds shared utilities. |
+## Repository and delivery
 
-Maintain one source for each engineering artifact. Reference it through relative links or build dependencies. Both languages share paths, identifiers, and data.
-
-## Before committing
-
-- **Documentation** — Use `name.md` for Chinese and `name.en.md` for English. Check reciprocal language links, navigation within each language, relative paths, and factual consistency. Describe scope, responsibilities, and limits directly. Omit conversation history, personal narratives, and private drafts.
-- **Engineering** — Once implementations exist, use each target’s declared entry points. Record actual commands, versions, criteria, and results. Distinguish passed, failed, blocked, and untested work.
-- **Publication** — Review `git diff --cached` and run `git diff --cached --check`. Exclude credentials, local paths, restricted process data, and IP without redistribution rights. Publish only material covered by the task.
+- Follow the [directory table](README.en.md#repository-layout). Maintain each engineering fact in one place and link to it. Actual build configuration declares dependencies. Documentation links serve navigation.
+- During planning, maintain only the overview, directory structure, and collaboration guidelines. Run temporary checks outside the repository or in the ignored `.local/` directory. Do not commit or push local experiments, proposals, or drafts to the public repository without authorization.
+- Chinese is primary. Use the matching `.en.md` suffix for English. Check reciprocal links, same-language navigation, relative paths, status, and measurement definitions. State purpose, current capabilities, and limits directly.
+- Before committing, review `git diff` and `git diff --cached` and run `git diff --cached --check`. Exclude credentials, local paths, restricted process data, and IP without redistribution rights. Prefer existing project checks. If none apply, explain the verification method used.
+- Summarize changes, evidence, gaps, and the next step at handoff. For engineering work, report actual commands and artifact locations. Distinguish passed, failed, blocked, and untested work. Update progress in the overview only when public status changes.
