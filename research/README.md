@@ -8,4 +8,4 @@
 
 ## 研究专题
 
-[MCU 产业与产品体系](mcu/README.md) · 从市场和真实设备出发，追踪产品需求如何变成芯片规格。可直接阅读[第一章 · MCU 在半导体产业中的位置](mcu/01-industry-position.md)。
+[MCU 产业与产品体系](mcu/README.md) · 八章研究从设备需求追到芯片规格。可直接复算[第七章的队列模型](mcu/07-architecture.md)，或审阅[第八章的原型建议](mcu/08-product-proposal.md)。

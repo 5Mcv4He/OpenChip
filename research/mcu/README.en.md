@@ -1,28 +1,26 @@
 # MCU markets and products
 
-[简体中文](README.md) · **English** · [Research](../README.en.md) · [OpenChip](../../README.en.md)
+[简体中文](README.md) · **English** · [Research](../README.en.md)
 
-Why does one outdoor air conditioner controller use 14 PWM outputs? Why does an electronic trip unit require its microcontroller (MCU) to start in under 3 ms? This series traces chip requirements back to how equipment operates.
+One air conditioner controller uses 14 PWM outputs while three control tasks occupy only 44.33% of its CPU. A fan monitor can finish its arithmetic instantly and still miss the promised reporting deadline. **Identify what limits the equipment before choosing chip resources.**
 
-[Read Chapter 1](01-industry-position.en.md). The remaining entries are research questions. Component selection and a decision to build a prototype require a separate review.
+This series traces public market data, products and controller boards down to one testable digital input path. Sources reviewed on 2026-12-23.
 
-## Eight questions
-
-| Chapter | Research question | Evidence to examine |
+| Chapter | Question | Evidence and method |
 | --- | --- | --- |
-| [01 Industry position](01-industry-position.en.md) | Where do MCUs fit in the semiconductor industry? | Market data, company reports, controller schematics, CPU and peripheral usage |
-| 02 Origins | Why did MCUs emerge when CPUs already existed? | Circuits and bills of materials for relay controls, fixed logic, multi-chip microprocessor systems and early single-chip computers |
-| 03 Product families | What kinds of MCUs exist, and why do the categories overlap? | Compare the same part numbers by word size, memory, peripherals, power and application |
-| 04 Vendors and competition | How did suppliers enter the market and build an advantage? | Company histories, product generations, processes, development tools, distribution and customer cases |
-| 05 Customers and requirements | Who selects the MCU, and what does the customer buy? | Trace equipment requirements through board design, firmware, sourcing and replacement qualification |
-| 06 Cost and pricing | What separates MCUs priced below one yuan from those above a hundred? | Compare die, memory, packaging, test, qualification and support costs at matched volumes and quotation dates |
-| 07 Architecture | How do application requirements lead to different designs? | Map control periods, data rates and fault response to hardware and software, then compare actual parts |
-| 08 Product proposal | Who would a first MCU serve, and what problem would it solve? | Compare applications, reusable IP, implementation constraints and acceptance tests, including reasons to reject a proposal |
+| [01 Industry position](01-industry-position.en.md) | Where do MCUs fit in markets and equipment? | Market boundaries, revenue per unit, air conditioners and electronic trip units |
+| [02 Origins](02-origins.en.md) | Why integrate a microcontroller when CPUs existed? | Cost of changing one rule in wiring, logic, memory and production |
+| [03 Products](03-product-families.en.md) | How can a team narrow thousands of parts? | Nine examples, six constraints, pin and capacity checks |
+| [04 Suppliers](04-vendors.en.md) | Why stay with a supplier? | Processes, product families, tools, supply life and migration effort |
+| [05 Customers](05-customer-requirements.en.md) | Who selects, orders and accepts the part? | Derive timing from fan speed and identify incompatible requirements |
+| [06 Pricing](06-cost-and-pricing.en.md) | When does a cheaper MCU cost more? | Historical quotes, accounting boundaries and break-even volume |
+| [07 Architecture](07-architecture.en.md) | When are capture, FIFO or DMA needed? | Timestamp error, backlog and an executable Python example |
+| [08 Proposal](08-product-proposal.en.md) | What should a first MCU test? | Alternatives, pinned upstream sources, a draft interface and rejection criteria |
 
-## From sources to design decisions
+## Reading paths
 
-1. **Identify the constraint.** Record who needs a behavior and under which conditions. A reference design demonstrates a possible solution. A claim about a shipping product requires separate evidence.
-2. **Trace the implementation.** Use schematics, data sheets, code and test results to identify the source and consumer of each signal and the time available. Separate reported figures, calculations and assumptions.
-3. **Propose a test.** Name the variable, the waveform or report to inspect and the observation that would overturn the prediction. Follow the [engineering approach](../../docs/README.en.md) for experiments.
+- **Product research** · Chapters 1–4 separate market categories, order codes and control subsystems.
+- **Requirements review** · Chapters 5–6 check measurement feasibility and substitution economics.
+- **Experiment preparation** · Reproduce the queue boundaries in Chapter 7 before reviewing Chapter 8. Establish an independent input reference before comparing implementations.
 
-Chapter 2 will follow one control task as its rules move from wiring to logic, external program memory and on-chip memory. What would it take to change the product's behavior in each case?
+Tables identify their sources. Worked examples use stated assumptions and distinguish vendor measurements from the local model. Chapter 8 is a proposal pending approval. The [engineering approach](../../docs/README.en.md) covers version and evidence management for approved designs.

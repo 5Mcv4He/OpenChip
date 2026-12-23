@@ -8,4 +8,4 @@ Research can precede or remain independent of a design. Reports distinguish sour
 
 ## Research series
 
-[MCU markets and products](mcu/README.en.md) follows device requirements through to chip specifications. Start with [Chapter 1 · Where MCUs fit in the semiconductor industry](mcu/01-industry-position.en.md).
+[MCU markets and products](mcu/README.en.md) · Eight chapters trace field requirements to chip specifications. [Chapter 7](mcu/07-architecture.en.md) includes a queue model. [Chapter 8](mcu/08-product-proposal.en.md) proposes a prototype for review.

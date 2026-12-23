@@ -4,8 +4,6 @@
 
 Can one 100 MHz microcontroller run an air conditioner's compressor, fan and power converter? In one design published by Texas Instruments, the three control tasks consume **44.33% of CPU time** and use **14 PWM outputs**. A processor with similar throughput and only eight PWM outputs would require changes to the wiring and control software.
 
-Those figures describe computation and peripherals. Two more questions place the MCU in its industry context. What product do market analysts count? Which design decisions does the equipment maker delegate to suppliers?
-
 > **Scope** · Sources reviewed on 2026-12-23. Market and financial data primarily cover calendar 2025. The air conditioner and electronic trip unit are vendor reference designs. The calculations below use published tables. OpenChip has yet to reproduce the designs in hardware or simulation.
 
 ## 1. Locating MCUs in market data
@@ -93,8 +91,6 @@ PFC interrupts arrive about every `1 / 36 kHz = 27.78 μs`. One ISR takes up to 
 
 **Could the CPU run at a lower frequency?** At 80 MHz and unchanged cycle counts, the three tasks would consume about 55.4% of the CPU. If both motor interrupts arrive together, the PFC routine might have to wait for a critical section to end. Check the longest delay from event to output update against the next PWM load point. Utilization alone cannot establish schedulability.
 
-Table 3-8 switches to eSMO, bringing combined utilization to 36.62% at 100 MHz. Evaluating control quality requires a separate comparison. The processor budget already changes with the firmware choice.
-
 #### Deriving peripheral requirements from pins and events
 
 Table 3-13 lists peripheral assignments. One ePWM module can drive several outputs, so count modules and pins separately.
@@ -152,21 +148,6 @@ When buying chips, the board team may compare pins and drivers directly. When so
 
 MCU revenue therefore captures only part of the use of control technology. A standalone MCU faces constraints on package pins, board connections and sourcing. An embedded control subsystem must also coordinate communication, shared resources and reset sequencing with other processors. Some firmware and verification methods transfer between them. Integration assumptions need to be checked again.
 
-## 6. Turning industry research into a testable question
+---
 
-The cases suggest five questions. What is the current **state**? Which **event** changes it? How much **time** is available? Who makes the **decision**? Which hardware **acts** on it?
-
-Consider a digital pulse input. Reading a timer in an ISR includes interrupt waiting time in the timestamp. Capturing the count in hardware on the edge and reading it later could reduce that error. A second event might then overwrite unread data.
-
-| Alternatives | Hold fixed | Compare |
-| --- | --- | --- |
-| Software timer read versus hardware capture | Clock, synchronized input sequence and background load | Timestamp error relative to the edge, ISR latency |
-| Single capture register versus FIFO | Burst sequence and software service schedule | Counts in, read and lost, overflow flags and synthesized area |
-
-If timestamp errors persist, check the time base, sampling point and capture instant. If an added FIFO still loses events, distinguish short bursts from a sustained input rate above the service rate. These are proposed experiments, with no measurements yet.
-
-## Next · Why develop MCUs when CPUs already existed?
-
-When a control rule changes, must engineers rewire the device, modify logic, replace program memory or update firmware? Chapter 2 will compare the cost of that change across generations of control systems.
-
-[Back to the eight questions](README.en.md) · [Research](../README.en.md)
+← [MCU series](README.en.md) · [02 · From wired control to a single chip](02-origins.en.md) →
