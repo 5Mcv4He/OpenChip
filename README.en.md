@@ -1,10 +1,10 @@
 # OpenChip
 
-[简体中文](README.md) · **English**
+[简体中文](README.md) · **English** · [Agent guidelines](AGENTS.en.md)
 
 OpenChip is a project for studying chip architectures and pre-silicon engineering through prototype designs. Its planned scope spans requirements, architecture, hardware and firmware development, verification, synthesis, physical design, and sign-off.
 
-**Status · Planning.** The repository currently defines its scope and directory structure. No chip design has been selected.
+**Status · Planning.** The repository currently defines its scope, directory structure, and collaboration guidelines. No chip design has been selected.
 
 ## Repository layout
 
